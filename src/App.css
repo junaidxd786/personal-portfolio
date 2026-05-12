@@ -2003,7 +2003,7 @@ nav {
 
   .hero-img {
     width: auto !important;
-    height: 65svh !important; 
+    height: 65svh !important;
     max-height: none !important;
     max-width: none !important;
     bottom: 2%;
@@ -2018,48 +2018,105 @@ nav {
     top: 60%;
     border-radius: 7px;
     display: block;
-    z-index: 5;                   /* Foreground */
+    z-index: 5;
+    /* Foreground */
   }
 
-  .hero-float, 
+  .hero-float,
   .hero-tick {
-    z-index: 5 !important;        /* Particles in front */
+    z-index: 5 !important;
+    /* Particles in front */
   }
 
-  .hero-tag         { display: none; }
-  .hero-side-label  { display: none; }
-  .hero-corner      { display: none; }
+  .hero-tag {
+    display: none;
+  }
+
+  .hero-side-label {
+    display: none;
+  }
+
+  .hero-corner {
+    display: none;
+  }
+
   .hero-ring-spin,
-  .hero-ring-spin-rev { display: none; }
+  .hero-ring-spin-rev {
+    display: none;
+  }
+
   .hero-tick-2,
-  .hero-tick-3      { display: none; }
+  .hero-tick-3 {
+    display: none;
+  }
 
   .about-grid {
     grid-template-columns: 1fr;
     gap: 48px;
   }
 
-  .about-img { height: 340px; }
+  .about-img {
+    height: 340px;
+  }
 
-  .sp  { padding: 56px 5%; }
-  .mw  { max-width: 100%; }
+  .sp {
+    padding: 56px 5%;
+  }
 
-  .proj-grid              { grid-template-columns: 1fr; gap: 16px; }
-  .proj-img-wrap          { height: 200px; }
-  .proj-content           { padding: 20px 20px 24px; }
+  .mw {
+    max-width: 100%;
+  }
 
-  .expertise-grid         { gap: 40px; }
-  .expertise-img          { height: 280px; }
+  .proj-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
 
-  .tech-grid              { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; }
-  .tech-card              { padding: 22px 12px 18px; }
+  .proj-img-wrap {
+    height: 200px;
+  }
 
-  .testimonial-wrapper    { gap: 10px; }
-  .testimonial-nav        { width: 36px; height: 36px; }
-  .testimonial-card       { padding: 28px 20px; }
+  .proj-content {
+    padding: 20px 20px 24px;
+  }
 
-  .contact-orange-block   { display: none; }
-  .contact-img            { height: 340px; }
+  .expertise-grid {
+    gap: 40px;
+  }
+
+  .expertise-img {
+    height: 280px;
+  }
+
+  .tech-grid {
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 10px;
+  }
+
+  .tech-card {
+    padding: 22px 12px 18px;
+  }
+
+  .testimonial-wrapper {
+    gap: 10px;
+  }
+
+  .testimonial-nav {
+    width: 36px;
+    height: 36px;
+  }
+
+  .testimonial-card {
+    padding: 28px 20px;
+  }
+
+  .contact-orange-block {
+    display: none;
+  }
+
+  .contact-img {
+    height: 340px;
+  }
 }
 
 @media (max-width: 600px) {
@@ -2074,7 +2131,7 @@ nav {
   }
 
   .hero-line2 {
-    font-size: clamp(36px, 13.5vw, 68px); 
+    font-size: clamp(36px, 13.5vw, 68px);
     bottom: 32%;
     top: auto;
     letter-spacing: .025em;
@@ -2097,23 +2154,52 @@ nav {
     z-index: 5;
   }
 
-  .hero-float, 
+  .hero-float,
   .hero-tick {
     z-index: 5 !important;
   }
 
-  .ilde-outline           { -webkit-text-stroke-width: 1.2px; }
+  .ilde-outline {
+    -webkit-text-stroke-width: 1.2px;
+  }
 
-  .hero-ring-1  { width: 240px; height: 240px; }
-  .hero-ring-2  { width: 400px; height: 400px; }
-  .hero-ring-3  { display: none; }
+  .hero-ring-1 {
+    width: 240px;
+    height: 240px;
+  }
 
-  .tech-grid              { grid-template-columns: repeat(3, 1fr); }
-  .marquee-word           { font-size: 18px; }
-  .section-num            { font-size: 60px; }
-  .footer-top             { gap: 40px; }
-  .testimonial-card       { padding: 24px 16px; }
-  .testimonial-quote      { font-size: 14px; }
+  .hero-ring-2 {
+    width: 400px;
+    height: 400px;
+  }
+
+  .hero-ring-3 {
+    display: none;
+  }
+
+  .tech-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .marquee-word {
+    font-size: 18px;
+  }
+
+  .section-num {
+    font-size: 60px;
+  }
+
+  .footer-top {
+    gap: 40px;
+  }
+
+  .testimonial-card {
+    padding: 24px 16px;
+  }
+
+  .testimonial-quote {
+    font-size: 14px;
+  }
 }
 
 /* ── Tiny phones (≤ 400px) ── */
@@ -2146,7 +2232,7 @@ nav {
     z-index: 5;
   }
 
-  .hero-float, 
+  .hero-float,
   .hero-tick {
     z-index: 5 !important;
   }
