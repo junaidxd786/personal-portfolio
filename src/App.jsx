@@ -8,10 +8,8 @@ import {
   ChevronRight,
   Code2,
   Download,
-  Link,
   Mail,
   Menu,
-  MessageSquare,
   Phone,
   Quote,
   Send,
@@ -88,15 +86,41 @@ const EXPERTISE = [
 ];
 
 const TECH_STACK = [
-  { name: "React", mark: "R", color: "#61DAFB" },
-  { name: "Next.js", mark: "N", color: "#F5F5F3" },
-  { name: "Node.js", mark: "N", color: "#83CD29" },
-  { name: "Python", mark: "Py", color: "#FFD43B" },
-  { name: "TypeScript", mark: "TS", color: "#3178C6" },
-  { name: "PostgreSQL", mark: "Pg", color: "#8CC8FF" },
-  { name: "MongoDB", mark: "M", color: "#47A248" },
-  { name: "Tailwind CSS", mark: "Tw", color: "#38BDF8" },
-  { name: "Supabase", mark: "S", color: "#3ECF8E" },
+  {
+    name: "React",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+    badgeClass: "bg-cyan-500/10 border-cyan-400/30",
+  },
+  {
+    name: "Next.js",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",
+    badgeClass: "bg-zinc-200/10 border-zinc-300/25",
+  },
+  {
+    name: "Python",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
+    badgeClass: "bg-yellow-400/10 border-yellow-300/30",
+  },
+  {
+    name: "TypeScript",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
+    badgeClass: "bg-blue-500/10 border-blue-400/30",
+  },
+  {
+    name: "Flutter",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg",
+    badgeClass: "bg-sky-500/10 border-sky-400/30",
+  },
+  {
+    name: "Dart",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dart/dart-original.svg",
+    badgeClass: "bg-teal-400/10 border-teal-300/30",
+  },
+  {
+    name: "Supabase",
+    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg",
+    badgeClass: "bg-emerald-500/10 border-emerald-400/30",
+  },
 ];
 
 const TESTIMONIALS = [
@@ -283,11 +307,11 @@ function Header() {
 
 function Hero() {
   return (
-    <section id="section-hero" className="relative isolate min-h-[560px] overflow-hidden bg-mainBg pt-[72px] sm:min-h-[620px] lg:min-h-svh">
+    <section id="section-hero" className="relative isolate min-h-svh overflow-hidden bg-mainBg pt-[72px]">
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_68%_36%,rgba(245,166,35,0.08),transparent_26%),linear-gradient(180deg,rgba(255,255,255,0.025),transparent_36%)]" />
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle,rgba(245,166,35,0.14)_1px,transparent_1px)] bg-[length:28px_28px] opacity-[0.14]" />
 
-      <div className="section-container relative grid min-h-[488px] items-center gap-8 py-2 sm:min-h-[548px] lg:min-h-[calc(100svh-72px)] lg:grid-cols-[1.02fr_0.98fr] lg:py-0">
+      <div className="section-container relative grid min-h-[calc(100svh-72px)] items-center gap-8 py-2 lg:grid-cols-[1.02fr_0.98fr] lg:py-0">
         <motion.div
           variants={staggerContainer}
           initial="hidden"
@@ -304,21 +328,21 @@ function Hero() {
           <motion.p variants={fadeUp} className="mt-5 max-w-[260px] text-[13px] leading-relaxed text-textMuted sm:max-w-xl sm:text-base lg:max-w-lg">
             I build scalable web applications and intelligent systems that solve real problems and drive meaningful impact.
           </motion.p>
-          <motion.div variants={fadeUp} className="mt-6 flex max-w-[205px] flex-col gap-2.5 sm:mt-7 sm:max-w-none sm:flex-row sm:flex-wrap sm:gap-3">
+          <motion.div variants={fadeUp} className="mt-5 flex max-w-[176px] flex-col gap-1.5 sm:mt-7 sm:max-w-none sm:flex-row sm:flex-wrap sm:gap-3">
             <button
               type="button"
               onClick={() => scrollToSection("section-projects")}
-              className="gold-button inline-flex items-center justify-center gap-3 rounded-md px-4 py-2.5 text-xs font-bold sm:px-5 sm:py-3 sm:text-sm"
+              className="gold-button inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-[10px] font-bold sm:gap-3 sm:px-5 sm:py-3 sm:text-sm"
             >
               View My Work
-              <ArrowRight size={16} />
+              <ArrowRight size={14} />
             </button>
             <button
               type="button"
-              className="dark-button inline-flex items-center justify-center gap-3 rounded-md px-4 py-2.5 text-xs font-bold sm:px-5 sm:py-3 sm:text-sm"
+              className="dark-button inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-[10px] font-bold sm:gap-3 sm:px-5 sm:py-3 sm:text-sm"
             >
               Download CV
-              <Download size={16} />
+              <Download size={14} />
             </button>
           </motion.div>
         </motion.div>
@@ -340,7 +364,6 @@ function Hero() {
             <path d="M82 26H154L188 82" />
             <path d="M382 86L474 246L420 364" />
             <path d="M104 118L38 274L86 376" />
-            <path d="M54 324L24 384" />
             <circle cx="82" cy="26" r="4" />
             <circle cx="474" cy="246" r="4" />
             <circle cx="38" cy="274" r="4" />
@@ -389,20 +412,21 @@ function About() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-80px" }}
-          className="soft-card grid grid-cols-[1fr_112px] gap-4 overflow-hidden rounded-lg p-4 sm:grid-cols-[1fr_180px] sm:p-6 md:grid-cols-[0.85fr_1.15fr] md:gap-8 md:p-7"
+          className="soft-card overflow-hidden rounded-lg p-4 sm:p-6 md:p-7"
         >
-          <div className="order-2 min-h-[160px] overflow-hidden rounded-md sm:min-h-[250px] md:order-1 md:min-h-[260px]">
-            <img src="/about.png" alt="Muhammad Junaid at work" className="h-full w-full object-cover object-center" />
-          </div>
-          <div className="order-1 md:order-2 md:py-4">
+          <div className="md:py-2">
             <h2 className="section-title mb-4">About</h2>
-            <p className="body-text text-[12px] leading-relaxed sm:text-[0.98rem] sm:leading-[1.75]">
-              I design and build robust, scalable web applications with a focus on clean architecture, performance, and user experience.
+            <h3 className="text-[1.6rem] font-black uppercase leading-none tracking-[-0.05em] text-gold sm:text-[2rem]">I'm Junaid</h3>
+            <p className="body-text mt-4 text-[13px] leading-relaxed sm:text-[0.98rem] sm:leading-[1.85]">
+              My journey didn't begin with a desire to write code — it started with a drive to solve problems. Over time, that drive evolved into a genuine love for the craft of engineering solutions that actually make a difference.
             </p>
-            <p className="body-text mt-3 hidden text-[12px] leading-relaxed sm:mt-4 sm:block sm:text-[0.98rem] sm:leading-[1.75]">
-              From full-stack development to AI-powered solutions, I help businesses turn ideas into powerful digital products.
+            <p className="body-text mt-3 text-[13px] leading-relaxed sm:mt-4 sm:text-[0.98rem] sm:leading-[1.85]">
+              Today, I'm an engineer based in Pakistan. If you have an idea, I can bring it to life — whether it lives on a phone, a browser, or runs quietly in the background doing the thinking for you.
             </p>
-            <div className="mt-4 text-xl font-black italic tracking-[-0.04em] text-gold sm:mt-5 sm:text-2xl">Junaid</div>
+            <p className="mt-3 text-[13px] font-bold leading-relaxed text-textMain sm:mt-4 sm:text-[1.02rem]">
+              Three different tools. One goal: make something that genuinely helps people.
+            </p>
+            <img src="/sign.png" alt="Junaid signature" className="mt-4 h-20 w-auto object-contain sm:mt-5 sm:h-16" />
             <button
               type="button"
               onClick={() => scrollToSection("section-contact")}
@@ -529,25 +553,22 @@ function TechStack() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-80px" }}
-          className="flex flex-wrap gap-2 sm:grid sm:grid-cols-3 sm:gap-3 md:grid-cols-5 lg:grid-cols-9"
+          className="flex gap-2 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:grid sm:grid-cols-3 sm:gap-3 sm:overflow-visible sm:pb-0 md:grid-cols-4 lg:grid-cols-7"
         >
           {TECH_STACK.map((tech) => (
             <motion.div
               key={tech.name}
               variants={fadeUp}
               whileHover={{ y: -4 }}
-              className="soft-card flex h-9 min-w-9 items-center justify-center gap-0 rounded-md px-2 py-2 text-center sm:min-h-14 sm:gap-3 sm:px-3 sm:py-3"
+              className="soft-card flex h-10 w-10 shrink-0 items-center justify-center rounded-md p-2 text-center sm:h-auto sm:w-auto sm:min-h-14 sm:gap-3 sm:px-3 sm:py-3"
             >
-              <span
-                className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border text-[9px] font-black sm:h-7 sm:w-7 sm:text-[10px]"
-                style={{
-                  color: tech.color,
-                  borderColor: `${tech.color}66`,
-                  backgroundColor: `${tech.color}16`,
-                  boxShadow: `0 0 18px ${tech.color}18`,
-                }}
-              >
-                {tech.mark}
+              <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md border ${tech.badgeClass} sm:h-7 sm:w-7`}>
+                <img
+                  src={tech.logo}
+                  alt={tech.name}
+                  className="h-3.5 w-3.5 shrink-0 object-contain sm:h-4 sm:w-4"
+                  loading="lazy"
+                />
               </span>
               <span className="hidden text-xs font-bold text-textMain sm:inline">{tech.name}</span>
             </motion.div>
@@ -657,15 +678,22 @@ function Contact() {
             </div>
             <div className="mt-7 flex gap-3">
               {[
-                { icon: Link, label: "LinkedIn" },
-                { icon: Code2, label: "GitHub" },
-                { icon: Send, label: "Twitter" },
-                { icon: MessageSquare, label: "Instagram" },
+                {
+                  label: "GitHub",
+                  logo: "https://api.iconify.design/mdi:github.svg?color=%23ffffff",
+                },
+                {
+                  label: "LinkedIn",
+                  logo: "https://api.iconify.design/mdi:linkedin.svg?color=%230A66C2",
+                },
+                {
+                  label: "Instagram",
+                  logo: "https://api.iconify.design/mdi:instagram.svg?color=%23E4405F",
+                },
               ].map((social) => {
-                const Icon = social.icon;
                 return (
                   <button key={social.label} type="button" className="flex h-10 w-10 items-center justify-center rounded-md border border-white/10 text-textMain transition hover:border-gold/40 hover:text-gold" aria-label={social.label}>
-                    <Icon size={17} />
+                    <img src={social.logo} alt={social.label} className="h-4 w-4 object-contain" />
                   </button>
                 );
               })}
