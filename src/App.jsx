@@ -8,15 +8,22 @@ import {
   ChevronLeft,
   ChevronRight,
   Code2,
+  Database,
   Download,
+  Eye,
+  EyeOff,
+  KeyRound,
+  LogIn,
   Mail,
   Menu,
   Phone,
   Quote,
   Send,
   ServerCog,
+  ShieldCheck,
   Smartphone,
   Star,
+  UserPlus,
   X,
   MapPin,
   ArrowUp,
@@ -355,6 +362,51 @@ const PROJECTS = [
 const PROJECTS_STORAGE_KEY = "mj_portfolio_projects_v6";
 const PROJECTS_MANAGER_UNLOCK_KEY = "mj_portfolio_manager_unlocked_v1";
 const PROJECTS_MANAGER_PASSCODE = import.meta.env.VITE_MANAGER_PASSCODE || "";
+const AUTH_USERS_STORAGE_KEY = "mj_auth_lab_users_v1";
+const AUTH_SESSION_STORAGE_KEY = "mj_auth_lab_session_v1";
+
+const SEEDED_AUTH_USERS = [
+  {
+    id: "seed-1",
+    username: "junaid",
+    email: "junaid@example.com",
+    salt: "salt_junaid_2026",
+    passwordHash: "e783cd145a8b8c27e7354f3ef280f7f45f0cc5561829f9b153cd77c5ce983939",
+    createdAt: "2026-05-20T00:00:00.000Z",
+  },
+  {
+    id: "seed-2",
+    username: "sara",
+    email: "sara@example.com",
+    salt: "salt_sara_2026",
+    passwordHash: "382808ab5f0ca285af35e5085ea9e1c9c986939780d0e18d4178ec71c592bc40",
+    createdAt: "2026-05-20T00:00:00.000Z",
+  },
+  {
+    id: "seed-3",
+    username: "ali",
+    email: "ali@example.com",
+    salt: "salt_ali_2026",
+    passwordHash: "d70fc686c297b6b9deeb59506e17cd3152bb6e6b14adf043b5c22fc300dae897",
+    createdAt: "2026-05-20T00:00:00.000Z",
+  },
+  {
+    id: "seed-4",
+    username: "maria",
+    email: "maria@example.com",
+    salt: "salt_maria_2026",
+    passwordHash: "c5b9bdf4d172ffa387ae1745bde9fd8725e6c256b5f57820b4498f378295e890",
+    createdAt: "2026-05-20T00:00:00.000Z",
+  },
+  {
+    id: "seed-5",
+    username: "zain",
+    email: "zain@example.com",
+    salt: "salt_zain_2026",
+    passwordHash: "eca752b415cc90e0d554726d2e0d6b2a05c05cb5ea3ebca8f0ef20587a690ec8",
+    createdAt: "2026-05-20T00:00:00.000Z",
+  },
+];
 
 const EXPERTISE = [
   {
@@ -478,6 +530,37 @@ function saveManagedProjects(projects) {
   window.localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(projects));
 }
 
+function loadAuthUsers() {
+  try {
+    const raw = window.localStorage.getItem(AUTH_USERS_STORAGE_KEY);
+    if (!raw) {
+      window.localStorage.setItem(AUTH_USERS_STORAGE_KEY, JSON.stringify(SEEDED_AUTH_USERS));
+      return SEEDED_AUTH_USERS;
+    }
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed) || parsed.length === 0) return SEEDED_AUTH_USERS;
+    return parsed;
+  } catch {
+    return SEEDED_AUTH_USERS;
+  }
+}
+
+function saveAuthUsers(users) {
+  window.localStorage.setItem(AUTH_USERS_STORAGE_KEY, JSON.stringify(users));
+}
+
+function createSalt() {
+  const bytes = new Uint8Array(16);
+  window.crypto.getRandomValues(bytes);
+  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+async function hashPassword(password, salt) {
+  const encoded = new TextEncoder().encode(`${password}${salt}`);
+  const digest = await window.crypto.subtle.digest("SHA-256", encoded);
+  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
 function useScrollSpy(ids) {
   const [active, setActive] = useState(ids[0]);
 
@@ -530,26 +613,26 @@ function Header() {
       className={`fixed left-0 top-0 z-50 w-full transition ${
         scrolled
           ? "border-b border-white/10 bg-mainBg/90 shadow-soft backdrop-blur-xl"
-          : "bg-mainBg/55 backdrop-blur-md"
+          : "bg-transparent"
       }`}
     >
-      <div className="section-container flex h-18 items-center justify-between py-4 lg:h-[72px] lg:py-0">
+      <div className="hero-nav-shell flex h-[92px] items-center justify-between py-0 lg:h-[126px]">
         <button
           type="button"
           onClick={() => handleNav("section-hero")}
-          className="text-2xl font-black tracking-[-0.06em] text-textMain lg:text-3xl"
+          className="text-[2.65rem] font-black leading-none tracking-[-0.06em] text-textMain lg:text-[2rem]"
           aria-label="Go to home"
         >
           MJ<span className="text-gold">.</span>
         </button>
 
-        <nav className="hidden items-center gap-7 lg:flex">
+        <nav className="hidden items-center gap-10 lg:flex">
           {NAV_LINKS.map((link) => (
             <button
               key={link.id}
               type="button"
               onClick={() => handleNav(link.id)}
-              className={`relative py-2 text-[13px] font-semibold transition ${
+              className={`relative py-2 text-[18px] font-medium transition lg:text-[16px] ${
                 active === link.id ? "text-textMain" : "text-textMuted hover:text-textMain"
               }`}
             >
@@ -565,20 +648,20 @@ function Header() {
           <button
             type="button"
             onClick={() => handleNav("section-contact")}
-            className="gold-button inline-flex items-center gap-3 rounded-md px-5 py-2.5 text-sm font-bold"
+            className="gold-button inline-flex h-[56px] items-center gap-7 rounded-lg px-9 text-base font-semibold shadow-[0_18px_34px_rgba(245,166,35,0.28)]"
           >
             Let's Talk
-            <ArrowRight size={16} />
+            <ArrowRight size={20} />
           </button>
         </div>
 
         <button
           type="button"
           onClick={() => setOpen((value) => !value)}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-white/10 text-textMain lg:hidden"
+          className="inline-flex h-[74px] w-[74px] items-center justify-center rounded-xl border border-white/10 bg-white/[0.015] text-textMain shadow-[inset_0_0_0_1px_rgba(255,255,255,0.02)] lg:hidden"
           aria-label="Toggle menu"
         >
-          {open ? <X size={22} /> : <Menu size={22} />}
+          {open ? <X size={34} /> : <Menu size={38} />}
         </button>
       </div>
 
@@ -587,7 +670,7 @@ function Header() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-x-0 top-[72px] z-40 border-t border-white/10 bg-mainBg/98 px-5 py-8 shadow-soft backdrop-blur-xl lg:hidden"
+          className="fixed inset-x-0 top-[92px] z-40 border-t border-white/10 bg-mainBg/98 px-5 py-8 shadow-soft backdrop-blur-xl lg:hidden"
         >
           <div className="mx-auto flex max-w-sm flex-col gap-2">
             {NAV_LINKS.map((link) => (
@@ -616,86 +699,39 @@ function Header() {
 }
 
 function Hero() {
+  const heroNavItems = [
+    { label: "Home", id: "section-hero", className: "hero-hotspot-home" },
+    { label: "About", id: "section-about", className: "hero-hotspot-about" },
+    { label: "Projects", id: "section-projects", className: "hero-hotspot-projects" },
+    { label: "Expertise", id: "section-expertise", className: "hero-hotspot-expertise" },
+    { label: "Tech Stack", id: "section-techstack", className: "hero-hotspot-tech" },
+    { label: "Testimonials", id: "section-testimonials", className: "hero-hotspot-testimonials" },
+    { label: "Contact", id: "section-contact", className: "hero-hotspot-contact" },
+  ];
+
   return (
-    <section id="section-hero" className="relative isolate min-h-svh overflow-hidden bg-mainBg pt-[72px]">
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_68%_36%,rgba(245,166,35,0.08),transparent_26%),linear-gradient(180deg,rgba(255,255,255,0.025),transparent_36%)]" />
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle,rgba(245,166,35,0.14)_1px,transparent_1px)] bg-[length:28px_28px] opacity-[0.14]" />
+    <section id="section-hero" className="hero-reference-shell relative isolate overflow-hidden bg-mainBg">
+      <div className="hero-reference-art hero-reference-top" aria-hidden="true" />
+      <div className="hero-reference-art hero-reference-left" aria-hidden="true" />
+      <div className="hero-reference-art hero-reference-right" aria-hidden="true" />
+      <h1 className="sr-only">I'm a Digital Builder</h1>
+      <p className="sr-only">
+        I build scalable web applications and intelligent systems that solve real problems and drive meaningful impact.
+      </p>
 
-      <div className="section-container relative grid min-h-[calc(100svh-72px)] items-center gap-8 py-2 lg:grid-cols-[1.02fr_0.98fr] lg:py-0">
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          animate="visible"
-          className="relative z-20 max-w-[58%] sm:max-w-[560px] lg:max-w-none"
-        >
-          <motion.h1
-            variants={fadeUp}
-            className="max-w-[760px] text-[2.55rem] font-black uppercase leading-[0.96] tracking-[-0.065em] text-textMain sm:text-[4.55rem] lg:text-[4.75rem] xl:text-[5.35rem]"
-          >
-            <span className="block">I'm a</span>
-            <span className="block lg:whitespace-nowrap">Digital <span className="block text-gold lg:inline">Builder</span></span>
-          </motion.h1>
-          <motion.p variants={fadeUp} className="mt-5 max-w-[260px] text-[13px] leading-relaxed text-textMuted sm:max-w-xl sm:text-base lg:max-w-lg">
-            I build scalable web applications and intelligent systems that solve real problems and drive meaningful impact.
-          </motion.p>
-          <motion.div variants={fadeUp} className="mt-5 flex max-w-[176px] flex-col gap-1.5 sm:mt-7 sm:max-w-none sm:flex-row sm:flex-wrap sm:gap-3">
-            <button
-              type="button"
-              onClick={() => scrollToSection("section-projects")}
-              className="gold-button inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-[10px] font-bold sm:gap-3 sm:px-5 sm:py-3 sm:text-sm"
-            >
-              View My Work
-              <ArrowRight size={14} />
-            </button>
-            <a
-              href="/Resume.pdf"
-              download="Muhammad-Junaid-Resume.pdf"
-              className="dark-button inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-[10px] font-bold sm:gap-3 sm:px-5 sm:py-3 sm:text-sm"
-            >
-              Download CV
-              <Download size={14} />
-            </a>
-          </motion.div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, x: 36, scale: 0.98 }}
-          animate={{ opacity: 1, x: 0, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.15 }}
-          className="pointer-events-none absolute bottom-0 right-[-26px] z-10 flex h-[315px] w-[220px] items-end justify-center sm:right-0 sm:h-[410px] sm:w-[320px] lg:relative lg:right-auto lg:h-[calc(100svh-72px)] lg:w-full"
-        >
-          <div className="hero-shape absolute bottom-10 right-0 h-[205px] w-[200px] sm:h-[300px] sm:w-[300px] lg:bottom-[92px] lg:right-16 lg:h-[360px] lg:w-[360px]" />
-          <div className="hero-shape-shadow absolute bottom-8 right-[-12px] h-[200px] w-[200px] sm:h-[286px] sm:w-[286px] lg:bottom-[78px] lg:right-8 lg:h-[340px] lg:w-[340px]" />
-          <svg
-            className="hero-linework absolute bottom-[58px] right-[-18px] h-[235px] w-[235px] overflow-visible text-gold sm:bottom-[76px] sm:h-[315px] sm:w-[315px] lg:bottom-[108px] lg:right-10 lg:h-[420px] lg:w-[420px]"
-            viewBox="0 0 500 500"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path d="M82 26H154L188 82" />
-            <path d="M382 86L474 246L420 364" />
-            <path d="M104 118L38 274L86 376" />
-            <circle cx="82" cy="26" r="4" />
-            <circle cx="474" cy="246" r="4" />
-            <circle cx="38" cy="274" r="4" />
-          </svg>
-          <svg
-            className="absolute bottom-[92px] right-[4px] hidden h-[230px] w-[230px] overflow-visible text-gold/70 sm:bottom-[118px] sm:h-[320px] sm:w-[320px]"
-            viewBox="0 0 420 420"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path d="M78 24H152L178 62" stroke="currentColor" strokeWidth="2" />
-            <path d="M362 170L392 220L350 288" stroke="currentColor" strokeWidth="2" />
-            <path d="M52 272L24 226L54 166" stroke="currentColor" strokeWidth="2" />
-          </svg>
-          <img
-            src="/person_nobg.png"
-            alt="Muhammad Junaid"
-            className="relative z-10 h-[320px] max-w-none translate-x-2 object-contain sm:h-[410px] lg:h-[min(600px,calc(100svh-132px))] lg:translate-x-3"
-          />
-        </motion.div>
-      </div>
+      <button type="button" onClick={() => scrollToSection("section-hero")} className="hero-hotspot hero-hotspot-logo" aria-label="Go to home" />
+      {heroNavItems.map((item) => (
+        <button
+          key={item.id}
+          type="button"
+          onClick={() => scrollToSection(item.id)}
+          className={`hero-hotspot ${item.className}`}
+          aria-label={`Go to ${item.label}`}
+        />
+      ))}
+      <button type="button" onClick={() => scrollToSection("section-contact")} className="hero-hotspot hero-hotspot-talk" aria-label="Let's Talk" />
+      <button type="button" onClick={() => scrollToSection("section-projects")} className="hero-hotspot hero-hotspot-work" aria-label="View My Work" />
+      <a href="/Resume.pdf" download="Muhammad-Junaid-Resume.pdf" className="hero-hotspot hero-hotspot-cv" aria-label="Download CV" />
     </section>
   );
 }
@@ -1092,7 +1128,6 @@ function Footer() {
 function HomePage({ projects }) {
   return (
     <main className="min-h-screen bg-mainBg text-textMain">
-      <Header />
       <Hero />
       <About />
       <Projects projects={projects} />
@@ -1294,6 +1329,295 @@ function ProjectDetailsPage({ projects }) {
             </div>
           </article>
         </div>
+      </section>
+    </main>
+  );
+}
+
+function AuthLabPage() {
+  const navigate = useNavigate();
+  const [mode, setMode] = useState("login");
+  const [users, setUsers] = useState(() => loadAuthUsers());
+  const [session, setSession] = useState(() => {
+    try {
+      const raw = window.localStorage.getItem(AUTH_SESSION_STORAGE_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  });
+  const [loginForm, setLoginForm] = useState({ identifier: "", password: "" });
+  const [registerForm, setRegisterForm] = useState({ username: "", email: "", password: "" });
+  const [message, setMessage] = useState({ type: "info", text: "Seeded demo accounts are loaded with salted SHA-256 password hashes." });
+  const [showPassword, setShowPassword] = useState(false);
+  const [busy, setBusy] = useState(false);
+
+  const visibleUsers = users.map((user) => ({
+    username: user.username,
+    email: user.email,
+    salt: user.salt,
+    passwordHash: user.passwordHash,
+  }));
+
+  const setStoredSession = (nextSession) => {
+    setSession(nextSession);
+    if (nextSession) {
+      window.localStorage.setItem(AUTH_SESSION_STORAGE_KEY, JSON.stringify(nextSession));
+    } else {
+      window.localStorage.removeItem(AUTH_SESSION_STORAGE_KEY);
+    }
+  };
+
+  const login = async (event) => {
+    event.preventDefault();
+    setBusy(true);
+    setMessage({ type: "info", text: "Checking credentials against stored hashes..." });
+
+    const identifier = loginForm.identifier.trim().toLowerCase();
+    const user = users.find((item) => item.username.toLowerCase() === identifier || item.email.toLowerCase() === identifier);
+
+    if (!user) {
+      setBusy(false);
+      setMessage({ type: "error", text: "No account found for that username or email." });
+      return;
+    }
+
+    const attemptedHash = await hashPassword(loginForm.password, user.salt);
+    if (attemptedHash !== user.passwordHash) {
+      setBusy(false);
+      setMessage({ type: "error", text: "Invalid password. The stored password was not compared in plaintext." });
+      return;
+    }
+
+    const nextSession = {
+      id: user.id,
+      username: user.username,
+      email: user.email,
+      loggedInAt: new Date().toISOString(),
+    };
+    setStoredSession(nextSession);
+    setBusy(false);
+    setMessage({ type: "success", text: `Login successful. Welcome, ${user.username}.` });
+  };
+
+  const register = async (event) => {
+    event.preventDefault();
+    setBusy(true);
+    const username = registerForm.username.trim();
+    const email = registerForm.email.trim().toLowerCase();
+    const password = registerForm.password;
+
+    if (username.length < 3 || password.length < 6 || !email.includes("@")) {
+      setBusy(false);
+      setMessage({ type: "error", text: "Use a valid email, a 3+ character username, and a 6+ character password." });
+      return;
+    }
+
+    const exists = users.some((user) => user.username.toLowerCase() === username.toLowerCase() || user.email.toLowerCase() === email);
+    if (exists) {
+      setBusy(false);
+      setMessage({ type: "error", text: "That username or email already exists." });
+      return;
+    }
+
+    const salt = createSalt();
+    const passwordHash = await hashPassword(password, salt);
+    const newUser = {
+      id: `user-${Date.now()}`,
+      username,
+      email,
+      salt,
+      passwordHash,
+      createdAt: new Date().toISOString(),
+    };
+    const updated = [newUser, ...users];
+    setUsers(updated);
+    saveAuthUsers(updated);
+    setRegisterForm({ username: "", email: "", password: "" });
+    setMode("login");
+    setBusy(false);
+    setMessage({ type: "success", text: "Account created. Only the salted hash was stored." });
+  };
+
+  const resetDemoDatabase = () => {
+    setUsers(SEEDED_AUTH_USERS);
+    saveAuthUsers(SEEDED_AUTH_USERS);
+    setStoredSession(null);
+    setMessage({ type: "info", text: "Demo database reset to the five seeded accounts." });
+  };
+
+  return (
+    <main className="min-h-screen bg-mainBg text-textMain">
+      <header className="border-b border-white/10 bg-sectionBg/95">
+        <div className="section-container flex items-center justify-between py-5">
+          <button type="button" onClick={() => navigate("/")} className="text-2xl font-black tracking-[-0.06em] text-textMain">
+            MJ<span className="text-gold">.</span>
+          </button>
+          <button type="button" onClick={() => navigate("/")} className="dark-button inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm font-bold">
+            Back
+            <ArrowRight size={14} />
+          </button>
+        </div>
+      </header>
+
+      <section className="section-container grid min-h-[calc(100vh-84px)] items-center gap-8 py-8 lg:grid-cols-[0.85fr_1.15fr] lg:py-12">
+        <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }} className="max-w-xl">
+          <p className="text-xs font-black uppercase tracking-[0.18em] text-gold">Authentication Lab</p>
+          <h1 className="mt-3 text-4xl font-black leading-tight tracking-tight sm:text-6xl">Login system with hashed passwords.</h1>
+          <p className="body-text mt-5">
+            This route supports sign in, account creation, stored users, salted SHA-256 hashes, and a visible demo table for your lab report.
+          </p>
+
+          <div className="mt-7 grid gap-4 border-y border-white/10 py-5 sm:grid-cols-3">
+            <div>
+              <Database className="text-gold" size={22} />
+              <p className="mt-3 text-2xl font-black">{users.length}</p>
+              <p className="text-xs uppercase tracking-[0.14em] text-textSoft">Accounts</p>
+            </div>
+            <div>
+              <ShieldCheck className="text-gold" size={22} />
+              <p className="mt-3 text-2xl font-black">SHA-256</p>
+              <p className="text-xs uppercase tracking-[0.14em] text-textSoft">Hashing</p>
+            </div>
+            <div>
+              <KeyRound className="text-gold" size={22} />
+              <p className="mt-3 text-2xl font-black">Salted</p>
+              <p className="text-xs uppercase tracking-[0.14em] text-textSoft">Per user</p>
+            </div>
+          </div>
+
+          {session && (
+            <div className="mt-5 rounded-lg border border-gold/30 bg-gold/10 p-4">
+              <p className="text-sm font-bold text-gold">Active session</p>
+              <p className="mt-1 text-sm text-textMain">{session.username} signed in at {new Date(session.loggedInAt).toLocaleString()}.</p>
+              <button type="button" onClick={() => setStoredSession(null)} className="dark-button mt-3 rounded-md px-3 py-2 text-xs font-bold">
+                Sign out
+              </button>
+            </div>
+          )}
+        </motion.div>
+
+        <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, delay: 0.1 }} className="soft-card rounded-lg p-5 sm:p-7">
+          <div className="flex rounded-md border border-white/10 bg-white/[0.025] p-1">
+            <button
+              type="button"
+              onClick={() => setMode("login")}
+              className={`flex flex-1 items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-bold transition ${mode === "login" ? "bg-gold text-mainBg" : "text-textMuted hover:text-textMain"}`}
+            >
+              <LogIn size={16} />
+              Login
+            </button>
+            <button
+              type="button"
+              onClick={() => setMode("register")}
+              className={`flex flex-1 items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-bold transition ${mode === "register" ? "bg-gold text-mainBg" : "text-textMuted hover:text-textMain"}`}
+            >
+              <UserPlus size={16} />
+              Create
+            </button>
+          </div>
+
+          <p className={`mt-4 rounded-md border px-4 py-3 text-sm ${message.type === "error" ? "border-red-400/30 bg-red-500/10 text-red-200" : message.type === "success" ? "border-emerald-400/30 bg-emerald-500/10 text-emerald-200" : "border-white/10 bg-white/[0.025] text-textMuted"}`}>
+            {message.text}
+          </p>
+
+          {mode === "login" ? (
+            <form onSubmit={login} className="mt-5 space-y-4">
+              <input
+                className="input-dark"
+                type="text"
+                placeholder="Username or email"
+                value={loginForm.identifier}
+                onChange={(event) => setLoginForm((prev) => ({ ...prev, identifier: event.target.value }))}
+                autoComplete="username"
+              />
+              <div className="relative">
+                <input
+                  className="input-dark pr-12"
+                  type={showPassword ? "text" : "password"}
+                  placeholder="Password"
+                  value={loginForm.password}
+                  onChange={(event) => setLoginForm((prev) => ({ ...prev, password: event.target.value }))}
+                  autoComplete="current-password"
+                />
+                <button type="button" onClick={() => setShowPassword((value) => !value)} className="absolute right-3 top-1/2 -translate-y-1/2 text-textSoft transition hover:text-gold" aria-label="Toggle password visibility">
+                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                </button>
+              </div>
+              <button type="submit" disabled={busy} className="gold-button inline-flex w-full items-center justify-center gap-3 rounded-md px-5 py-3 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-60">
+                Login
+                <LogIn size={16} />
+              </button>
+            </form>
+          ) : (
+            <form onSubmit={register} className="mt-5 space-y-4">
+              <input
+                className="input-dark"
+                type="text"
+                placeholder="Username"
+                value={registerForm.username}
+                onChange={(event) => setRegisterForm((prev) => ({ ...prev, username: event.target.value }))}
+                autoComplete="username"
+              />
+              <input
+                className="input-dark"
+                type="text"
+                placeholder="Email"
+                value={registerForm.email}
+                onChange={(event) => setRegisterForm((prev) => ({ ...prev, email: event.target.value }))}
+                autoComplete="email"
+              />
+              <div className="relative">
+                <input
+                  className="input-dark pr-12"
+                  type={showPassword ? "text" : "password"}
+                  placeholder="Password"
+                  value={registerForm.password}
+                  onChange={(event) => setRegisterForm((prev) => ({ ...prev, password: event.target.value }))}
+                  autoComplete="new-password"
+                />
+                <button type="button" onClick={() => setShowPassword((value) => !value)} className="absolute right-3 top-1/2 -translate-y-1/2 text-textSoft transition hover:text-gold" aria-label="Toggle password visibility">
+                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                </button>
+              </div>
+              <button type="submit" disabled={busy} className="gold-button inline-flex w-full items-center justify-center gap-3 rounded-md px-5 py-3 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-60">
+                Create Account
+                <UserPlus size={16} />
+              </button>
+            </form>
+          )}
+
+          <div className="mt-6 overflow-hidden rounded-lg border border-white/10">
+            <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-white/[0.025] px-4 py-3">
+              <h2 className="text-sm font-black uppercase tracking-[0.14em] text-textSoft">Stored users</h2>
+              <button type="button" onClick={resetDemoDatabase} className="dark-button rounded-md px-3 py-1.5 text-xs font-bold">
+                Reset
+              </button>
+            </div>
+            <div className="max-h-64 overflow-auto">
+              <table className="w-full min-w-[620px] text-left text-xs">
+                <thead className="bg-white/[0.02] text-textSoft">
+                  <tr>
+                    <th className="px-4 py-3 font-bold">Username</th>
+                    <th className="px-4 py-3 font-bold">Email</th>
+                    <th className="px-4 py-3 font-bold">Salt</th>
+                    <th className="px-4 py-3 font-bold">Password hash</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/10">
+                  {visibleUsers.map((user) => (
+                    <tr key={user.email}>
+                      <td className="px-4 py-3 font-bold text-textMain">{user.username}</td>
+                      <td className="px-4 py-3 text-textMuted">{user.email}</td>
+                      <td className="px-4 py-3 font-mono text-textSoft">{user.salt}</td>
+                      <td className="max-w-[240px] truncate px-4 py-3 font-mono text-textSoft" title={user.passwordHash}>{user.passwordHash}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </motion.div>
       </section>
     </main>
   );
@@ -1580,6 +1904,7 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<HomePage projects={projects} />} />
+      <Route path="/login" element={<AuthLabPage />} />
       <Route path="/projects/:slug" element={<ProjectDetailsPage projects={projects} />} />
       <Route path="/manage/projects" element={<ProjectManagerPage projects={projects} setProjects={setProjects} />} />
     </Routes>
