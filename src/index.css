@@ -549,15 +549,15 @@ button {
   .hero-frame-main {
     right: 0;
     bottom: 0;
-    width: 64%;
-    height: 90%;
+    width: 74%;
+    height: 94%;
   }
 
   .hero-frame-back {
-    right: 10%;
-    bottom: 24px;
-    width: 64%;
-    height: 90%;
+    right: 8%;
+    bottom: 22px;
+    width: 74%;
+    height: 94%;
   }
 
   .hero-aura {
@@ -570,9 +570,9 @@ button {
   .hero-person {
     position: absolute;
     bottom: 0;
-    right: 36%;
+    right: 37%;
     transform: translateX(50%);
-    height: 105%;
+    height: 102%;
     width: auto;
   }
 }

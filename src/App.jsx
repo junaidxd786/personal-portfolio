@@ -611,8 +611,8 @@ function Header() {
   return (
     <header
       className={`fixed left-0 top-0 z-50 w-full transition ${scrolled
-          ? "border-b border-white/10 bg-mainBg/90 shadow-soft backdrop-blur-xl"
-          : "bg-transparent"
+        ? "border-b border-white/10 bg-mainBg/90 shadow-soft backdrop-blur-xl"
+        : "bg-transparent"
         }`}
     >
       <div className="hero-nav-shell flex h-[72px] items-center justify-between py-0 lg:h-[84px]">
@@ -656,10 +656,10 @@ function Header() {
         <button
           type="button"
           onClick={() => setOpen((value) => !value)}
-          className="inline-flex h-[74px] w-[74px] items-center justify-center rounded-xl border border-white/10 bg-white/[0.015] text-textMain shadow-[inset_0_0_0_1px_rgba(255,255,255,0.02)] lg:hidden"
+          className="inline-flex h-[46px] w-[46px] items-center justify-center rounded-xl border border-white/10 bg-white/[0.015] text-textMain shadow-[inset_0_0_0_1px_rgba(255,255,255,0.02)] lg:hidden"
           aria-label="Toggle menu"
         >
-          {open ? <X size={34} /> : <Menu size={38} />}
+          {open ? <X size={24} /> : <Menu size={26} />}
         </button>
       </div>
 
@@ -708,7 +708,7 @@ function Hero() {
             <span className="text-gold">BUILDER</span>
           </motion.h1>
           <motion.p variants={fadeUp} className="hero-subtitle">
-            I build scalable web applications and intelligent systems that solve real problems and drive meaningful impact.
+            I help businesses to ship mobile apps, web products, and custom AI agents, turning your ideas into real, working products.
           </motion.p>
           <motion.div variants={fadeUp} className="hero-actions">
             <button type="button" onClick={() => scrollToSection("section-projects")} className="gold-button flex items-center gap-2 px-6 py-3 text-sm rounded-lg font-semibold shadow-goldSoft">
@@ -1004,9 +1004,10 @@ function Testimonials() {
 }
 
 function Contact() {
+  const [showMobileForm, setShowMobileForm] = useState(false);
   const contactItems = [
-    { icon: Mail, label: "Email", value: "hello@junaid.dev" },
-    { icon: Phone, label: "Phone", value: "+92 300 0000000" },
+    { icon: Mail, label: "Email", value: "junaiddevv@gmail.com" },
+    { icon: Phone, label: "Phone", value: "03263160725" },
     { icon: MapPin, label: "Location", value: "Islamabad, Pakistan" },
   ];
 
@@ -1065,13 +1066,14 @@ function Contact() {
             </div>
           </div>
 
-          <form className="hidden space-y-4 border-b border-white/10 p-6 sm:p-8 md:block lg:border-b-0 lg:border-r" onSubmit={(event) => event.preventDefault()}>
+          <form className={`${showMobileForm ? 'block' : 'hidden'} space-y-4 border-b border-white/10 p-6 sm:p-8 md:block lg:border-b-0 lg:border-r`} action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="d0f92a8f-cade-41e7-b6ac-6446e2360e21" />
             <div className="grid gap-4 sm:grid-cols-2">
-              <input className="input-dark" placeholder="Your Name" type="text" />
-              <input className="input-dark" placeholder="Email Address" type="email" />
+              <input className="input-dark" placeholder="Your Name" type="text" name="name" required />
+              <input className="input-dark" placeholder="Email Address" type="email" name="email" required />
             </div>
-            <input className="input-dark" placeholder="Subject" type="text" />
-            <textarea className="input-dark min-h-32 resize-none" placeholder="Your Message" />
+            <input className="input-dark" placeholder="Subject" type="text" name="subject" required />
+            <textarea className="input-dark min-h-32 resize-none" placeholder="Your Message" name="message" required />
             <button type="submit" className="gold-button inline-flex items-center justify-center gap-3 rounded-md px-6 py-3 text-sm font-bold">
               Send Message
               <Send size={15} />
@@ -1081,10 +1083,22 @@ function Contact() {
           <div className="p-6 sm:p-8">
             <h3 className="text-xl font-black tracking-tight text-textMain">Prefer a quick call?</h3>
             <p className="body-text mt-3 text-sm">Book a time that works for you and let's talk about your project.</p>
-            <button type="button" className="gold-button mt-5 inline-flex w-full items-center justify-center gap-3 rounded-md px-5 py-2.5 text-xs font-bold sm:mt-7 sm:px-6 sm:py-3 sm:text-sm">
+            <a href="mailto:junaiddevv@gmail.com?subject=Meeting%20Request" className="gold-button mt-5 hidden w-full items-center justify-center gap-3 rounded-md px-5 py-2.5 text-xs font-bold sm:mt-7 sm:px-6 sm:py-3 sm:text-sm md:inline-flex">
               Schedule a Call
               <Calendar size={16} />
-            </button>
+            </a>
+            {!showMobileForm && (
+              <button type="button" onClick={() => setShowMobileForm(true)} className="gold-button mt-5 inline-flex w-full items-center justify-center gap-3 rounded-md px-5 py-2.5 text-xs font-bold sm:mt-7 sm:px-6 sm:py-3 sm:text-sm md:hidden">
+                Open Contact Form
+                <Mail size={16} />
+              </button>
+            )}
+            {showMobileForm && (
+              <a href="mailto:junaiddevv@gmail.com?subject=Meeting%20Request" className="gold-button mt-5 inline-flex w-full items-center justify-center gap-3 rounded-md px-5 py-2.5 text-xs font-bold sm:mt-7 sm:px-6 sm:py-3 sm:text-sm md:hidden">
+                Draft an Email Instead
+                <Calendar size={16} />
+              </a>
+            )}
           </div>
         </motion.div>
       </div>
@@ -1109,7 +1123,7 @@ function Footer() {
             ))}
           </nav>
 
-          <button type="button" onClick={() => scrollToSection("section-hero")} className="flex h-11 w-11 items-center justify-center rounded-full bg-gold text-mainBg transition hover:bg-goldHover md:ml-0" aria-label="Scroll to top">
+          <button type="button" onClick={() => scrollToSection("section-hero")} className="hidden md:flex h-11 w-11 items-center justify-center rounded-full bg-gold text-mainBg transition hover:bg-goldHover md:ml-0" aria-label="Scroll to top">
             <ArrowUp size={18} />
           </button>
         </div>
