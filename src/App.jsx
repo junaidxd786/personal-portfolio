@@ -610,13 +610,12 @@ function Header() {
 
   return (
     <header
-      className={`fixed left-0 top-0 z-50 w-full transition ${
-        scrolled
+      className={`fixed left-0 top-0 z-50 w-full transition ${scrolled
           ? "border-b border-white/10 bg-mainBg/90 shadow-soft backdrop-blur-xl"
           : "bg-transparent"
-      }`}
+        }`}
     >
-      <div className="hero-nav-shell flex h-[92px] items-center justify-between py-0 lg:h-[126px]">
+      <div className="hero-nav-shell flex h-[72px] items-center justify-between py-0 lg:h-[84px]">
         <button
           type="button"
           onClick={() => handleNav("section-hero")}
@@ -632,9 +631,8 @@ function Header() {
               key={link.id}
               type="button"
               onClick={() => handleNav(link.id)}
-              className={`relative py-2 text-[18px] font-medium transition lg:text-[16px] ${
-                active === link.id ? "text-textMain" : "text-textMuted hover:text-textMain"
-              }`}
+              className={`relative py-2 text-[18px] font-medium transition lg:text-[16px] ${active === link.id ? "text-textMain" : "text-textMuted hover:text-textMain"
+                }`}
             >
               {link.label}
               {active === link.id && (
@@ -648,10 +646,10 @@ function Header() {
           <button
             type="button"
             onClick={() => handleNav("section-contact")}
-            className="gold-button inline-flex h-[56px] items-center gap-7 rounded-lg px-9 text-base font-semibold shadow-[0_18px_34px_rgba(245,166,35,0.28)]"
+            className="gold-button inline-flex h-[46px] items-center gap-4 rounded-lg px-6 text-sm font-semibold shadow-[0_18px_34px_rgba(245,166,35,0.28)]"
           >
             Let's Talk
-            <ArrowRight size={20} />
+            <ArrowRight size={18} />
           </button>
         </div>
 
@@ -699,39 +697,38 @@ function Header() {
 }
 
 function Hero() {
-  const heroNavItems = [
-    { label: "Home", id: "section-hero", className: "hero-hotspot-home" },
-    { label: "About", id: "section-about", className: "hero-hotspot-about" },
-    { label: "Projects", id: "section-projects", className: "hero-hotspot-projects" },
-    { label: "Expertise", id: "section-expertise", className: "hero-hotspot-expertise" },
-    { label: "Tech Stack", id: "section-techstack", className: "hero-hotspot-tech" },
-    { label: "Testimonials", id: "section-testimonials", className: "hero-hotspot-testimonials" },
-    { label: "Contact", id: "section-contact", className: "hero-hotspot-contact" },
-  ];
-
   return (
-    <section id="section-hero" className="hero-reference-shell relative isolate overflow-hidden bg-mainBg">
-      <div className="hero-reference-art hero-reference-top" aria-hidden="true" />
-      <div className="hero-reference-art hero-reference-left" aria-hidden="true" />
-      <div className="hero-reference-art hero-reference-right" aria-hidden="true" />
-      <h1 className="sr-only">I'm a Digital Builder</h1>
-      <p className="sr-only">
-        I build scalable web applications and intelligent systems that solve real problems and drive meaningful impact.
-      </p>
+    <section id="section-hero" className="hero-stage relative isolate overflow-hidden bg-mainBg text-textMain">
+      <div className="hero-grid absolute inset-0" aria-hidden="true" />
+      <div className="hero-layout">
+        <motion.div variants={staggerContainer} initial="hidden" animate="visible" className="hero-copy">
+          <motion.h1 variants={fadeUp} className="hero-title">
+            I'M A<br />
+            DIGITAL<br />
+            <span className="text-gold">BUILDER</span>
+          </motion.h1>
+          <motion.p variants={fadeUp} className="hero-subtitle">
+            I build scalable web applications and intelligent systems that solve real problems and drive meaningful impact.
+          </motion.p>
+          <motion.div variants={fadeUp} className="hero-actions">
+            <button type="button" onClick={() => scrollToSection("section-projects")} className="gold-button flex items-center gap-2 px-6 py-3 text-sm rounded-lg font-semibold shadow-goldSoft">
+              View My Work
+              <ArrowRight size={18} />
+            </button>
+            <a href="/Resume.pdf" download="Muhammad-Junaid-Resume.pdf" className="dark-button flex items-center gap-2 px-6 py-3 text-sm rounded-lg font-semibold">
+              Download CV
+              <Download size={16} />
+            </a>
+          </motion.div>
+        </motion.div>
 
-      <button type="button" onClick={() => scrollToSection("section-hero")} className="hero-hotspot hero-hotspot-logo" aria-label="Go to home" />
-      {heroNavItems.map((item) => (
-        <button
-          key={item.id}
-          type="button"
-          onClick={() => scrollToSection(item.id)}
-          className={`hero-hotspot ${item.className}`}
-          aria-label={`Go to ${item.label}`}
-        />
-      ))}
-      <button type="button" onClick={() => scrollToSection("section-contact")} className="hero-hotspot hero-hotspot-talk" aria-label="Let's Talk" />
-      <button type="button" onClick={() => scrollToSection("section-projects")} className="hero-hotspot hero-hotspot-work" aria-label="View My Work" />
-      <a href="/Resume.pdf" download="Muhammad-Junaid-Resume.pdf" className="hero-hotspot hero-hotspot-cv" aria-label="Download CV" />
+        <motion.div initial={{ opacity: 0, x: 36 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8, delay: 0.1 }} className="hero-portrait">
+          <div className="hero-aura" aria-hidden="true" />
+          <div className="hero-frame hero-frame-back" aria-hidden="true" />
+          <div className="hero-frame hero-frame-main" aria-hidden="true" />
+          <img src="/person_nobg.png" alt="Muhammad Junaid" className="hero-person" />
+        </motion.div>
+      </div>
     </section>
   );
 }
@@ -799,11 +796,11 @@ function ProjectCard({ project }) {
       transition={{ duration: 0.25 }}
       className="group asymmetric-card overflow-hidden"
     >
-        <Link
-          to={`/projects/${project.slug}`}
+      <Link
+        to={`/projects/${project.slug}`}
         className="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-mainBg"
-          aria-label={`View ${project.title}`}
-        >
+        aria-label={`View ${project.title}`}
+      >
         <div className="aspect-video overflow-hidden bg-[#071124]">
           <img
             src={project.image}
@@ -819,7 +816,7 @@ function ProjectCard({ project }) {
             <ArrowRight size={16} />
           </span>
         </div>
-        </Link>
+      </Link>
     </motion.article>
   );
 }
@@ -1128,6 +1125,7 @@ function Footer() {
 function HomePage({ projects }) {
   return (
     <main className="min-h-screen bg-mainBg text-textMain">
+      <Header />
       <Hero />
       <About />
       <Projects projects={projects} />
@@ -1148,17 +1146,17 @@ function ProjectDetailsPage({ projects }) {
   const articleSections = project?.articleSections?.length
     ? project.articleSections
     : [
-        { heading: "The Challenge", body: project?.challenge },
-        { heading: "The Solution", body: project?.solution },
-      ].filter((section) => section.body);
+      { heading: "The Challenge", body: project?.challenge },
+      { heading: "The Solution", body: project?.solution },
+    ].filter((section) => section.body);
   const featureGroups = project?.featureGroups?.length
     ? project.featureGroups
     : [
-        {
-          title: "Key Features",
-          items: project?.features || [],
-        },
-      ];
+      {
+        title: "Key Features",
+        items: project?.features || [],
+      },
+    ];
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "auto" });
